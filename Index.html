@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Navigation2</title>
+
+<style>
+
+header, footer {
+    background: #001F3F;
+    color: #FFD700;
+    text-align: center;
+    padding: 15px;
+}
+
+header img {
+    width: 180px;
+    height: 200px;
+}
+
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #E2E8F0;
+}
+
+li {
+    float: left;
+}
+
+li a, .dropbtn {
+    display: inline-block;
+    color: #0A192F;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+li a:hover, .dropdown:hover .dropbtn {
+    background-color: #FFD700;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #E2E8F0;
+    min-width: 90px;
+    z-index: 1;
+}
+
+.dropdown-content a {
+    color: #0A192F;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+
+.dropdown-content a:hover {
+    background-color: lightblue;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+nav.sidebar {
+    width: 150px;
+    background: #E2E8F0;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+nav.sidebar ul {
+    list-style: none;
+    padding: 0;
+    background: none;
+}
+
+nav.sidebar li {
+    float: none;
+    margin-bottom: 12px;
+}
+
+nav.sidebar a {
+    text-decoration: none;
+    color: #0A192F;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#content {
+    flex: 1;
+    padding: 20px;
+    background: #E2E8F0;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    
+    <h1>SDIHS</h1>
+    <h3>Santo Domingo Integrated High School</h3>
+    <p>Brgy. Santo Domingo, Santa Rosa City, Laguna</p>
+</header>
+
+<ul>
+
+
+
+<li>
+                <a onclick="loadContent('Home')">Home</a>
+            </li>
+    
+
+
+
+
+
+<li>                <a onclick="loadContent('Guide')">Guide</a>
+            </li>
+
+
+<li>                <a onclick="loadContent('Content')">Content</a>
+            </li>
+
+
+<li>                <a onclick="loadContent('Information')">Information</a>
+            </li>
+
+
+<li>                <a onclick="loadContent('Activities')">Activities</a>
+            </li>
+
+
+<li>                <a onclick="loadContent('Assessments')">Assessments</a>
+            </li>
+
+
+<li>                <a onclick="loadContent('Enrich')">Enrichment Activities</a>
+            </li>
+
+    
+<li class="dropdown">
+        <a href="javascript:void(0)" class="dropbtn">About</a>
+
+        <div class="dropdown-content">
+    
+<a href="https://www.facebook.com/share/19jfxQjMYf/">Margel Tagubase</a>
+
+<a href="https://www.facebook.com/miguel.malbas.1">Miguel Malbas</a>
+
+<a href="https://www.facebook.com/elieshajoy.reyes.9">Eliesha Reyes</a>
+
+
+
+</li>
+</ul>
+
+
+<div class="container">
+
+    <nav class="sidebar">
+
+        <ul>
+            <li>
+                <a onclick="loadContent('PS')">Performance Standard</a>
+            </li>
+
+            <li>
+                <a onclick="loadContent('CS')">Content Standard</a>
+            </li>
+
+            <li>
+                <a onclick="loadContent('LC')">Learning Competencies</a>
+            </li>
+
+            <li>
+                <a onclick="loadContent('References')">References</a>
+            </li>
+        </ul>
+
+    </nav>
+
+<div id="content">
+
+        <h1>Welcome!</h1>
+       
+
+    </div>
+
+    
+</div>
+
+
+<footer>
+    <p> 10-Kanlaon</p>
+</footer>
+
+
+<script>
+
+function loadContent(section) {
+
+    const content = document.getElementById('content');
+
+    if (section === 'PS') {
+
+        content.innerHTML = `
+        
+<h1>Performace Standard</h1>
+        <h4>
+        The learners perform mensuration and calculations following safety precautions.
+        </h4>
+        `;
+
+    }
+
+    else if (section === 'CS') {
+
+        content.innerHTML = `
+       
+<h1>Content Standard</h1>
+        <h4>
+        &#8226;Demonstrate an understanding of the concepts in industrial arts services.
+        </h4>
+<h4>
+&#8226;Demonstrate an understanding of the uses and maintenance of hand tools,power tools,instrument,and equipment.
+</h4>
+<h4>
+&#8226;Demonstrate an understanding of the concepts,and principles in performing mensuration and calculations.
+</h4>
+        `;
+
+    }
+
+    else if (section === 'LC') {
+
+        content.innerHTML = `
+        <h1>Industrial Arts</h1>
+        <h4>
+        Discuss the services in industrial arts.
+        </h4>
+<p>
+&#8226; Industrial Arts Standards Poster<br>
+	&#8226;Understanding the official codes and quality standards in Industrial Arts services.<br>
+	&#8226; Learners create a poster highlighting key codes, safety rules, and quality standards in different Industrial Arts fields.<br>
+&#8226; Codes in Action Scenario<br>
+	&#8226; Applying standards and codes in practical Industrial Arts situations.<br>
+	&#8226; Learners analyze sample workshop scenarios to identify whether proper codes and standards are being followed and explain why.<br>
+</p>
+        `;
+
+    }
+
+    else if (section === 'Philosophy') {
+
+        content.innerHTML = `
+        <h2>Philosophy</h2>
+        <p>
+        The philosophies shape the principles that guide teaching and
+        learning in the Philippines' education system.
+        </p>
+        `;
+
+    }
+else if (section === 'Home') {
+
+        content.innerHTML = `
+        <h1>Welcome Grade 7 Learners!</h1><br>
+<h1>Technology & Livelihood Education</h1>
+
+        `;
+
+    }
+
+
+else if (section === 'Term 3') {
+
+        content.innerHTML = `
+<marquee scrollamount="3"direction="right">
+        <h1>Goodbye</h1>
+        </marquee>
+        `;
+
+    }
+
+
+else if (section === 'Assessments') {
+
+    content.innerHTML = `
+    <h1>Assessment</h1>
+    <h3>Industrial Arts - Quiz</h3>
+    <h3 id="score">Score: 0 / 5</h3>
+
+    <style>
+        .question {
+            margin-bottom: 25px;
+        }
+
+        .answer {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            text-align: left;
+            background: white;
+            border: 1px solid #001F3F;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .answer:hover {
+            background: #dbeafe;
+        }
+
+        .correct {
+            background: lightgreen;
+            border-color: green;
+        }
+
+        .wrong {
+            background: lightcoral;
+            border-color: red;
+        }
+
+        .feedback {
+            font-weight: bold;
+        }
+    </style>
+
+    <div id="quiz"></div>
+
+    `;
+
+    const questions = [
+        {
+            q: "1. Which tool is used to hold and bend small metal pieces?",
+            a: ["A. Pliers", "B. Saw", "C. Hammer", "D. Screwdriver"],
+            correct: 0
+        },
+        {
+            q: '2. What does an "elbow" pipe fitting do?',
+            a: ["A. Connects pipes in a straight line",
+                 "B. Changes the direction of water flow",
+                 "C. Stops water completely",
+                 "D. Filters water"],
+            correct: 1
+        },
+        {
+            q: "3. What should you do to smooth sharp metal edges?",
+            a: ["A. File or sand them",
+                 "B. Ignore them",
+                 "C. Bend them with your fingers",
+                 "D. Cut them with scissors"],
+            correct: 0
+        },
+        {
+            q: "4. Why must pipe joints be tight?",
+            a: ["A. To make them look heavy",
+                 "B. To prevent water leaks",
+                 "C. To make water flow slowly",
+                 "D. To use more materials"],
+            correct: 1
+        },
+        {
+            q: "5. What safety item should you use when cutting metal?",
+            a: ["A. Gloves and safety goggles",
+                 "B. Short sleeves only",
+                 "C. No protection needed",
+                 "D. Wet cloth"],
+            correct: 0
+        }
+    ];
+
+    let score = 0;
+    let answered = 0;
+
+    const quiz = document.getElementById('quiz');
+
+    questions.forEach((question, index) => {
+
+        const div = document.createElement('div');
+        div.className = 'question';
+
+        div.innerHTML = `
+            <h4>${question.q}</h4>
+            <div class="answers"></div>
+            <p class="feedback"></p>
+        `;
+
+        const answersDiv = div.querySelector('.answers');
+        const feedback = div.querySelector('.feedback');
+
+        question.a.forEach((answer, i) => {
+
+            const button = document.createElement('button');
+            button.className = 'answer';
+            button.textContent = answer;
+
+            button.onclick = function() {
+
+                if (div.dataset.answered) return;
+
+                div.dataset.answered = "true";
+                answered++;
+
+                if (i === question.correct) {
+                    button.classList.add('correct');
+                    feedback.textContent = "Correct! Great job!";
+                    feedback.style.color = "green";
+                    score++;
+                } else {
+                    button.classList.add('wrong');
+                    feedback.textContent =
+                        "Incorrect! Correct answer: " +
+                        question.a[question.correct];
+                    feedback.style.color = "red";
+
+                    answersDiv.children[question.correct]
+                        .classList.add('correct');
+                }
+
+                document.getElementById('score').textContent =
+                    "Score: " + score + " / 5";
+
+                if (answered === 5) {
+                    const result = document.createElement('h2');
+                    result.textContent =
+                        "Quiz Finished! Your Score: " + score + " / 5";
+                    quiz.appendChild(result);
+                }
+            };
+
+            answersDiv.appendChild(button);
+        });
+
+        quiz.appendChild(div);
+    });
+
+}
+
+
+else if (section === 'Activities') {
+
+    content.innerHTML = `
+    <h1>Metalworking  DIY Paperclip Bookmark</h1>
+
+    <h3> Time: 30 mins |  Skill: Shaping metal, hand tools</h3>
+
+    <h2>Materials</h2>
+    <ul>
+        <li>Large paperclip, pliers (with teacher help)</li>
+        <li>Sandpaper, small beads/ribbon</li>
+        <li>Safety goggles</li>
+    </ul>
+
+    <h2>Steps</h2>
+    <p>1. Wear safety goggles </p>
+    <p>2. Gently bend paperclip into a fun shape (star, heart, leaf)</p>
+    <p>3. Smooth sharp edges with sandpaper</p>
+    <p>4. Add ribbon/beads </p>
+    `;
+}
+
+
+else if (section === 'Information') {
+
+    content.innerHTML = `
+    <h1>Industrial Arts</h1>
+
+    <p>
+    Industrial arts is an educational program or field of study
+    that teaches practical skills for making, repairing, and
+    designing objects using hand tools, power tools, and
+    machinery often called "shop class" or technology education.
+    </p>
+    `;
+}
+
+
+else if (section === 'Enrich') {
+
+    content.innerHTML = `
+    <h1>ACTIVITY 1: Woodworking  Build a Mini Pen Holder</h1>
+
+    <h3>Time: 60 mins |  Skill: Measuring, cutting, assembling</h3>
+
+    <h2> Materials</h2>
+    <ul>
+        <li>Small pieces of wood / plywood / thick cardboard</li>
+        <li>Nails & hammer OR strong glue</li>
+        <li>Tape measure, pencil, try square</li>
+        <li>Sandpaper</li>
+    </ul>
+
+    <h2> Steps</h2>
+    <p>1. Plan & sketch your design</p>
+    <p>2. Measure & mark: 4 sides + 1 bottom piece</p>
+    <p>3. Smooth edges with sandpaper</p>
+    <p>4. Glue/nail pieces together carefully</p>
+    <p>5. Let dry — decorate if you like</p>
+    `;
+}
+
+
+else if (section === 'Content') {
+
+        content.innerHTML = `
+<h2>Services in Industrial Arts</h2>
+<p>&#8226; Construction services (woodwork, metal works, masonry, construction painting, plumbing, tile setting)</p>
+<p>&#8226; Electrical-electronics services (electronics product assembly and services, electrical installation and maintenance, domestic refrigeration and air condition services)</p>
+<p>&#8226; Automotive and small engine (automotive servicing, motorcycle/ small engine servicing)
+Career and Business Opportunities</p>
+        `;
+
+    }
+
+else if (section === 'Guide') {
+
+    content.innerHTML = `
+    <h1>Learning Guide</h1>
+    <p>Welcome to the Grade 7 TLE - Industrial Arts module! Follow this guide to navigate the website and complete your lessons:</p>
+
+    <h3>1. Navigation Bar (Top)</h3>
+    <p>&#8226; <strong>Home:</strong> Return to the main welcome screen.</p>
+    <p>&#8226; <strong>Information:</strong> Read the basic overview of Industrial Arts.</p>
+    <p>&#8226; <strong>Content:</strong> Study the core lessons and services in Industrial Arts.</p>
+    <p>&#8226; <strong>Activities:</strong> Follow step-by-step instructions for hands-on projects.</p>
+    <p>&#8226; <strong>Assessments:</strong> Take the interactive quiz to test your knowledge.</p>
+    <p>&#8226; <strong>Enrichment Activities:</strong> Try extra projects to practice your skills further.</p>
+
+    <h3>2. Curriculum Sidebar (Left)</h3>
+    <p>&#8226; Click <strong>Performance Standard</strong>, <strong>Content Standard</strong>, and <strong>Learning Competencies</strong> to view the official DepEd learning goals for this subject.</p>
+    `;
+
+}
+
+else if (section === 'References') {
+
+        content.innerHTML = `
+<h1>&#8226;Chatgpt</h1>
+<h1>&#8226;Dola</h1>
+<h1>&#8226;Gemini</h1>
+        `;
+
+    }
+
+
+
+}
+
+</script>
+
+</body>
+</html>
